@@ -40,7 +40,8 @@ const base = {
                 { from: /^\/\d+\/editor\/?$/, to: '/editor.html' },
                 { from: /^\/\d+\/playground\/?$/, to: '/playground.html' },
                 { from: /^\/\d+\/embed\/?$/, to: '/embed.html' },
-                { from: /^\/addons\/?$/, to: '/addons.html' }
+                { from: /^\/addons\/?$/, to: '/addons.html' },
+                { from: /^\/language\/?$/, to: '/language.html' }
             ]
         }
     },
@@ -137,7 +138,8 @@ module.exports = [
             'fullscreen': './src/playground/fullscreen.jsx',
             'embed': './src/playground/embed.jsx',
             'addon-settings': './src/playground/addon-settings.jsx',
-            'credits': './src/playground/credits/credits.jsx'
+            'credits': './src/playground/credits/credits.jsx',
+            'language': './src/playground/language/language.jsx'
         },
         output: { path: path.resolve(__dirname, 'build') },
         module: {
@@ -193,6 +195,10 @@ module.exports = [
             new HtmlWebpackPlugin({
                 chunks: ['credits'], template: 'src/playground/simple.ejs', filename: 'credits.html',
                 title: 'PenguinMod & TurboWarp Credits', noSplash: true, ...htmlWebpackPluginCommon
+            }),
+            new HtmlWebpackPlugin({
+                chunks: ['language'], template: 'src/playground/simple.ejs', filename: 'language.html',
+                title: 'PenScript - PenguinMod', noSplash: true, ...htmlWebpackPluginCommon
             }),
             new CopyWebpackPlugin({ patterns: [{ from: 'static', to: '' }] }),
             new CopyWebpackPlugin({ patterns: [{ from: 'node_modules/scratch-blocks/media', to: 'static/blocks-media' }] }),
